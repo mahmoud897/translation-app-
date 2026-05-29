@@ -1,0 +1,207 @@
+/* Floating Window - Compact Styles */
+
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --bg-hover: #30363d;
+    --accent-primary: #58a6ff;
+    --accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --border-color: #30363d;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --transition-fast: 150ms ease;
+    --font-primary: 'Inter', 'Segoe UI', sans-serif;
+    --font-arabic: 'Noto Sans Arabic', 'Segoe UI', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+/* Title Bar */
+.titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 28px;
+    background: var(--bg-secondary);
+    -webkit-app-region: drag;
+    user-select: none;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.titlebar-drag {
+    padding-left: 10px;
+}
+
+.titlebar-title {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.titlebar-buttons {
+    -webkit-app-region: no-drag;
+}
+
+.titlebar-btn {
+    width: 36px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.titlebar-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.titlebar-btn.btn-close:hover {
+    background: #c42b1c;
+    color: white;
+}
+
+/* Container */
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+    overflow: hidden;
+}
+
+/* Language Row */
+.lang-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.lang {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 4px 12px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+}
+
+.swap-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-gradient);
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.swap-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Text Areas */
+.text-area {
+    flex: 1;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    resize: none;
+    outline: none;
+    overflow-y: auto;
+    font-family: var(--font-primary);
+}
+
+.input-area {
+    min-height: 40px;
+}
+
+.input-area:focus {
+    border-color: var(--accent-primary);
+}
+
+.output-area {
+    min-height: 40px;
+    background: var(--bg-tertiary);
+}
+
+.output-area[dir="rtl"] {
+    font-family: var(--font-arabic);
+    text-align: right;
+}
+
+.output-area .placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Actions */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    flex: 1;
+    padding: 6px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.action-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-hover);
+    border-radius: 3px;
+}

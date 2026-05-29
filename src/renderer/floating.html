@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
+    <title>Quick Translate</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="floating.css">
+</head>
+
+<body>
+    <!-- Compact Title Bar -->
+    <div class="titlebar">
+        <div class="titlebar-drag">
+            <span class="titlebar-title">🌐 Quick Translate</span>
+        </div>
+        <div class="titlebar-buttons">
+            <button class="titlebar-btn btn-close" id="btn-close" title="Close">✕</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Language Toggle -->
+        <div class="lang-row">
+            <span class="lang" id="source-lang">EN</span>
+            <button class="swap-btn" id="btn-swap">⇄</button>
+            <span class="lang" id="target-lang">AR</span>
+        </div>
+
+        <!-- Input -->
+        <textarea id="input-text" class="text-area input-area" placeholder="Type to translate..."
+            spellcheck="false"></textarea>
+
+        <!-- Output -->
+        <div id="output-text" class="text-area output-area" dir="auto">
+            <span class="placeholder">Translation...</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="action-btn" id="btn-copy" disabled>📋 Copy</button>
+            <button class="action-btn" id="btn-clear">✕ Clear</button>
+        </div>
+    </div>
+
+    <script src="floating-renderer.js"></script>
+</body>
+
+</html>

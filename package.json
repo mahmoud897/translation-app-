@@ -1,0 +1,33 @@
+{
+  "name": "translator-app",
+  "version": "1.0.0",
+  "description": "English-Arabic Translation Desktop App for Windows 11",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "set ELECTRON_RUN_AS_NODE=&& electron .",
+    "build": "electron-builder --win",
+    "dev": "electron . --dev"
+  },
+  "author": "Mahmoud",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  },
+  "build": {
+    "appId": "com.translator.app",
+    "productName": "Translator",
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.ico"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "data/**/*"
+    ]
+  }
+}

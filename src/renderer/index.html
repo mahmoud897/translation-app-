@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com;">
+    <title>Translator - EN ↔ AR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Custom Title Bar -->
+    <div class="titlebar">
+        <div class="titlebar-drag">
+            <div class="titlebar-icon">🌐</div>
+            <span class="titlebar-title">Translator</span>
+        </div>
+        <div class="titlebar-buttons">
+            <button class="titlebar-btn" id="btn-minimize" title="Minimize">─</button>
+            <button class="titlebar-btn" id="btn-maximize" title="Maximize">□</button>
+            <button class="titlebar-btn btn-close" id="btn-close" title="Close">✕</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <button class="tool-btn" id="btn-floating" title="Open Floating Window (Ctrl+Alt+F)">
+                <span class="icon">📌</span>
+                <span>Float</span>
+            </button>
+            <button class="tool-btn" id="btn-history" title="Toggle History (Ctrl+Alt+H)">
+                <span class="icon">📜</span>
+                <span>History</span>
+            </button>
+            <div class="toolbar-spacer"></div>
+            <div class="shortcut-hint">Ctrl+Alt+T to open</div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-wrapper">
+            <!-- Translation Panel -->
+            <div class="translation-panel">
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <div class="lang-badge" id="source-lang">
+                        <span class="lang-flag">🇬🇧</span>
+                        <span class="lang-name">English</span>
+                    </div>
+                    <button class="swap-btn" id="btn-swap" title="Swap Languages (Ctrl+S)">
+                        <span class="swap-icon">⇄</span>
+                    </button>
+                    <div class="lang-badge" id="target-lang">
+                        <span class="lang-flag">🇸🇦</span>
+                        <span class="lang-name">العربية</span>
+                    </div>
+                </div>
+
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="text-container input-container">
+                        <textarea 
+                            id="input-text" 
+                            class="text-input" 
+                            placeholder="Type or paste text to translate..."
+                            spellcheck="false"
+                        ></textarea>
+                        <div class="text-actions">
+                            <span class="char-count" id="char-count">0</span>
+                            <button class="action-btn" id="btn-paste" title="Paste from clipboard">
+                                📋
+                            </button>
+                            <button class="action-btn" id="btn-clear" title="Clear text">
+                                ✕
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="output-section">
+                    <div class="text-container output-container">
+                        <div id="output-text" class="text-output" dir="auto">
+                            <span class="placeholder">Translation will appear here...</span>
+                        </div>
+                        <div class="text-actions">
+                            <button class="action-btn" id="btn-copy" title="Copy translation" disabled>
+                                📄 Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Translate Button -->
+                <button class="translate-btn" id="btn-translate">
+                    <span class="translate-icon">🔄</span>
+                    <span>Translate</span>
+                </button>
+            </div>
+
+            <!-- History Panel (Hidden by default) -->
+            <div class="history-panel" id="history-panel">
+                <div class="history-header">
+                    <h3>Translation History</h3>
+                    <div class="history-actions">
+                        <button class="history-action-btn" id="btn-clear-history" title="Clear all history">
+                            🗑️ Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="history-search">
+                    <input type="text" id="history-search" placeholder="Search history..." />
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="history-empty">No translation history yet</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

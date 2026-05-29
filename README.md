@@ -89,4 +89,6 @@ Build outputs such as `dist/`, `release/`, and generated installer files are als
 
 ## License
 
-MIT
+All rights reserved.
+
+This project is not licensed for copying, redistribution, or modification without explicit permission from the author.
